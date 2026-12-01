@@ -1,0 +1,1140 @@
+<title>Renova</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Renova · prototipo visual · estilo "Violet Bloom" */
+*{box-sizing:border-box}
+:root{
+  --primary:#7033ff; --primary-ink:#5a1fe0; --primary-soft:#f1ebff; --primary-line:#dccfff;
+  --secondary:#edf0f4; --bg:#f5f6fa; --ink:#15151f; --muted:#596074; --line:#e6e8ef;
+  --ok-bg:#d9f5e3; --ok:#05603a; --bad-bg:#fde4e1; --bad:#a4170d;
+  --warn-bg:#fdecc8; --warn:#8a3b05; --info-bg:#dce9ff; --info:#1745a0;
+  --shadow:0 1px 2px rgba(20,20,40,.05),0 10px 28px -10px rgba(70,40,150,.18);
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:15px;line-height:1.45;letter-spacing:-.025em}
+h1,h2,h3,p{margin:0}
+h1{font-size:19px;font-weight:700}
+h2{font-size:17px;font-weight:700}
+h3{font-size:15px;font-weight:700}
+a{color:inherit}
+small,.muted{color:var(--muted)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic-sm{width:16px;height:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- estructura ---------- */
+.app{display:flex;align-items:stretch;height:100%}
+.side{flex:none;width:272px;padding:20px 16px 18px;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 16px;font-weight:800;font-size:21px;text-decoration:none;color:var(--ink)}
+.logo{width:34px;height:34px;border-radius:11px;background:var(--primary);color:#fff;display:grid;place-items:center}
+.logo .ic{width:20px;height:20px;stroke-width:2.2}
+.btn-new{justify-content:center;margin-bottom:12px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 14px;min-height:44px;border-radius:14px;color:var(--ink);text-decoration:none;font-weight:500}
+.nav a:hover{background:#ebeef5}
+.nav a[aria-current="page"]{background:#fff;color:var(--primary-ink);font-weight:700;box-shadow:var(--shadow)}
+.sp{flex:1}
+.user{display:flex;align-items:center;gap:10px;padding:12px 10px 0;border-top:1px solid var(--line);margin-top:10px}
+.user span:last-child{display:flex;flex-direction:column;line-height:1.25}
+.user small{font-size:12px}
+.av{width:38px;height:38px;flex:none;border-radius:50%;background:var(--primary-soft);color:var(--primary-ink);display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:0}
+.av-sm{width:30px;height:30px;font-size:11px}
+.av-lg{width:76px;height:76px;font-size:26px}
+.av-j{background:#fde7f3;color:#9a1458}
+.main{flex:1;min-width:0;min-height:0;overflow:hidden;margin:12px 12px 12px 0;background:#fff;border-radius:28px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:14px;padding:18px 28px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.top .sp{flex:1 1 20px}
+.top .sub{font-size:13.5px;color:var(--muted)}
+.lang{display:inline-flex;background:var(--secondary);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;min-height:36px;min-width:44px;border-radius:999px;font:inherit;font-weight:700;font-size:12.5px;color:#2a2f3a;cursor:pointer;letter-spacing:0}
+.lang .on{background:#fff;box-shadow:0 1px 3px rgba(20,20,40,.15);color:var(--primary-ink)}
+.top{flex:none}
+.content{flex:1 1 auto;min-height:0;overflow-y:auto;padding:26px 28px 32px;display:flex;flex-direction:column;gap:22px}
+.content>*{flex:none}
+.content.fit{overflow:hidden;padding-bottom:22px}
+.content.fit .tbl,.content.fit>.card,.content.fit .board{flex:1 1 0;min-height:0}
+.content.fit .tbl,.content.fit>.card{overflow:auto}
+.content.fit .th{position:sticky;top:0;z-index:1}
+.content.fit .col{min-height:0}
+.content.fit .col-b{flex:1 1 0;min-height:0;max-height:none}
+.content.fit .board{padding-bottom:6px}
+
+/* ---------- botones y etiquetas ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;font:inherit;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:#5f22e6}
+.btn-sec{background:var(--secondary);color:#080808}
+.btn-line{background:#fff;border-color:#d5d9e3;color:var(--ink)}
+.btn-wa{background:#e1f6e8;color:#0a5f35}
+.btn-mail{background:var(--info-bg);color:var(--info)}
+.btn-danger{background:#fff;border-color:#efc1bc;color:var(--bad)}
+.btn-sm{min-height:38px;padding:0 14px;font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap;letter-spacing:-.01em}
+.p-ok{background:var(--ok-bg);color:var(--ok)}
+.p-ok::before{content:"\2713"}
+.p-bad{background:var(--bad-bg);color:var(--bad)}
+.p-bad::before{content:"!"; font-weight:800}
+.p-warn{background:var(--warn-bg);color:var(--warn)}
+.p-info{background:var(--info-bg);color:var(--info)}
+.p-violet{background:var(--primary-soft);color:var(--primary-ink)}
+.p-mute{background:var(--secondary);color:#3a4152}
+.link{color:var(--primary-ink);font-weight:600;font-size:13.5px;text-decoration:none}
+.link:hover{text-decoration:underline}
+
+/* ---------- tarjetas ---------- */
+.card{background:linear-gradient(180deg,#fff 0%,#faf8ff 100%);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:22px 24px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.card-h h2{display:flex;align-items:center;gap:10px}
+.count{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 8px;border-radius:999px;background:var(--primary-soft);color:var(--primary-ink);font-size:13px;font-weight:800}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kpi{border:1px solid var(--line);border-radius:22px;padding:18px 20px;background:linear-gradient(180deg,#fff,#f6f2ff);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px}
+.kpi small{font-size:13.5px}
+.kpi b{font-size:34px;line-height:1.15;font-weight:800}
+.kpi span{font-size:13px;color:var(--muted)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.row-t{font-weight:600}
+.row-s{font-size:13px;color:var(--muted)}
+.row-act{display:flex;gap:8px;flex-wrap:wrap}
+.who{font-size:12px;font-weight:700;color:var(--primary-ink);background:var(--primary-soft);border-radius:999px;padding:3px 10px}
+
+/* ---------- barras de búsqueda y filtros ---------- */
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.search{position:relative;flex:1 1 260px}
+.search .ic{position:absolute;left:14px;top:12px;color:var(--muted)}
+.search input{width:100%;min-height:44px;border-radius:999px;border:1px solid #d5d9e3;background:#fff;padding:0 16px 0 42px;font:inherit;font-size:14px;letter-spacing:-.02em;color:var(--ink)}
+.select{min-height:44px;border-radius:999px;border:1px solid #d5d9e3;background:#fff;padding:0 36px 0 16px;font:inherit;font-size:14px;font-weight:500;color:var(--ink)}
+.tabs{display:inline-flex;gap:4px;background:var(--secondary);border-radius:999px;padding:4px;flex-wrap:wrap}
+.tab{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px;color:#2a2f3a;text-decoration:none;border:0;background:transparent;font-family:inherit;cursor:pointer}
+.tab .count{background:#fff;color:var(--ink);min-width:24px;height:24px}
+.tab.on{background:#fff;color:var(--primary-ink);box-shadow:0 1px 3px rgba(20,20,40,.15)}
+.tab.on .count{background:var(--primary-soft);color:var(--primary-ink)}
+
+/* ---------- lista de clientes ---------- */
+.tbl{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff}
+.tr{display:grid;grid-template-columns:2.1fr 1.5fr 1.8fr 1.4fr .9fr;gap:14px;align-items:center;padding:14px 20px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.tr:hover{background:#faf8ff}
+.th{background:var(--secondary);border-top:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#3a4152;padding-top:11px;padding-bottom:11px}
+.th:hover{background:var(--secondary)}
+.cell-n{display:flex;align-items:center;gap:12px;min-width:0}
+.cell-n span:last-child{display:flex;flex-direction:column;min-width:0}
+.cell-n b{font-weight:600}
+.cell-n small{font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.dim{opacity:.68}
+.pager{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13.5px;flex-wrap:wrap;gap:10px}
+
+/* ---------- ficha ---------- */
+.hero{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.hero-t{flex:1 1 260px;display:flex;flex-direction:column;gap:6px}
+.hero-t h1{font-size:26px;letter-spacing:-.03em}
+.hero-a{display:flex;gap:10px;flex-wrap:wrap}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:20px}
+.kv{display:grid;grid-template-columns:132px 1fr;gap:10px 14px;font-size:14px;margin-top:10px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:600}
+.prod{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:#fff;margin-top:12px}
+.prod-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.kv2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;margin-top:12px}
+.kv2 div{display:flex;flex-direction:column}
+.kv2 small{font-size:12px}
+.kv2 b{font-weight:700;font-size:14.5px}
+.note{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.note p{font-size:14px}
+.note small{font-size:12.5px}
+.addnote{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.addnote input{flex:1 1 220px;min-height:44px;border-radius:999px;border:1px solid #d5d9e3;padding:0 16px;font:inherit;font-size:14px;letter-spacing:-.02em}
+
+/* ---------- tablero ---------- */
+.board{display:flex;gap:14px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x proximity}
+.col{flex:0 0 262px;background:#f3f4f9;border-radius:22px;padding:12px;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.col-s{flex-basis:218px;background:#f0f1f5;border:1px dashed #c7ccda}
+.col-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 0}
+.col-h h3{font-size:14px}
+.col-note{padding:0 6px;font-size:12px;font-weight:700;color:#3a4152}
+.col-b{display:flex;flex-direction:column;gap:10px;max-height:640px;overflow-y:auto}
+.case{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 1px 2px rgba(20,20,40,.05);display:flex;flex-direction:column;gap:7px;text-decoration:none;color:var(--ink)}
+.case b{font-weight:700;font-size:14.5px}
+.case p{font-size:13px;color:var(--muted)}
+.case-f{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.case-c{padding:10px 12px;gap:4px}
+.case-c p{font-size:12.5px}
+
+/* ---------- documentos ---------- */
+.crumb{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--muted);text-decoration:none}
+.bar{height:10px;border-radius:999px;background:var(--secondary);overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--primary);border-radius:999px}
+.doc{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.doc:first-of-type{border-top:0}
+.doc-i{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center}
+.doc-i.ok{background:var(--ok-bg);color:var(--ok)}
+.doc-i.no{background:var(--bad-bg);color:var(--bad)}
+.msg{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;font-size:14.5px;line-height:1.6;display:flex;flex-direction:column;gap:10px;letter-spacing:-.015em}
+.msg ul{margin:0;padding-left:20px}
+.msg code{background:var(--primary-soft);color:var(--primary-ink);padding:2px 8px;border-radius:8px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;letter-spacing:0;font-weight:600}
+.msg-h{display:flex;flex-direction:column;gap:2px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.msg-h b{color:var(--ink)}
+
+/* ---------- tareas ---------- */
+.tgroup{display:flex;align-items:center;gap:10px;margin:8px 0 2px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#3a4152}
+.task{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.task:first-of-type{border-top:0}
+.chk{width:26px;height:26px;flex:none;border-radius:8px;border:2px solid #aab1c2;background:#fff;display:grid;place-items:center;color:#fff}
+.chk .ic{width:16px;height:16px;stroke-width:3;opacity:0}
+.chk.done{background:var(--primary);border-color:var(--primary)}
+.chk.done .ic{opacity:1}
+.task.is-done .row-t{text-decoration:line-through;color:var(--muted)}
+.task-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* ---------- calendario ---------- */
+.legend{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ev{display:block;font-size:11.5px;font-weight:600;padding:3px 7px;border-radius:8px;margin-top:4px;line-height:1.3;letter-spacing:-.015em;text-decoration:none}
+.ev-b{background:#ffe9cc;color:#7a3300}
+.ev-r{background:var(--primary);color:#fff}
+.ev-t{background:#fff;border:1.5px solid #0f766e;color:#0b4f4a}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
+.dow{padding:10px 12px;background:var(--secondary);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#3a4152}
+.day{min-height:118px;padding:8px 8px 10px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.day:nth-child(7n+8){border-left:0}
+.day .n{font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.day.off{background:#f7f8fb}
+.day.off .n{color:var(--muted);font-weight:500}
+.cal-list{display:none}
+.dlist{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.dlist .dd{flex:none;width:52px;text-align:center;display:flex;flex-direction:column;line-height:1.1}
+.dlist .dd b{font-size:22px;font-weight:800}
+.dlist .dd small{font-size:12px;text-transform:uppercase;font-weight:700}
+.dlist .evs{flex:1;min-width:0}
+
+/* ---------- correo de los lunes ---------- */
+.mailbg{background:#e9ebf2;display:flex;flex-direction:column;height:100%}
+.mail-wrap{flex:1 1 auto;min-height:0;overflow-y:auto;padding-bottom:48px}
+.banner{flex:none;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 28px;background:var(--primary);color:#fff;font-size:14px;font-weight:600}
+.banner a{color:#fff}
+.mail{max-width:680px;margin:32px auto 0;background:#fff;border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.mail-meta{padding:20px 28px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.mail-meta b{color:var(--ink)}
+.mail-body{padding:28px;display:flex;flex-direction:column;gap:22px}
+.mail-sec h2{display:flex;align-items:center;gap:10px;font-size:16px;margin-bottom:4px}
+.mail-foot{padding:20px 28px;background:#f7f8fb;font-size:12.5px;color:var(--muted)}
+
+/* ---------- login ---------- */
+.login{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100%;overflow:hidden}
+.l-brand{background:var(--primary);color:#fff;padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;position:relative;overflow:hidden}
+.l-brand::after{content:"";position:absolute;right:-140px;bottom:-140px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.09)}
+.l-brand .brand{color:#fff;padding:0;font-size:26px}
+.l-brand .logo{background:#fff;color:var(--primary);width:42px;height:42px;border-radius:14px}
+.l-brand h2{font-size:38px;line-height:1.12;font-weight:800;letter-spacing:-.035em;max-width:430px}
+.l-brand p{font-size:16px;max-width:400px;margin-top:14px;color:#f1eaff}
+.l-mini{background:#fff;color:var(--ink);border-radius:20px;padding:16px 18px;max-width:330px;box-shadow:0 18px 40px -16px rgba(20,0,80,.5);position:relative;z-index:1;display:flex;align-items:center;gap:12px}
+.l-form{display:flex;flex-direction:column;padding:28px 40px 40px;background:#fff;overflow-y:auto;min-height:0}
+.l-form .l-top{display:flex;justify-content:flex-end}
+.l-card{margin:auto;width:100%;max-width:400px;display:flex;flex-direction:column;gap:18px}
+.l-card h1{font-size:28px;letter-spacing:-.03em}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13.5px;font-weight:600}
+.field input{min-height:48px;border-radius:14px;border:1px solid #cdd2de;padding:0 16px;font:inherit;font-size:15px;letter-spacing:-.02em;background:#fff;color:var(--ink)}
+.l-note{font-size:13px;color:var(--muted);text-align:center;padding-top:6px;border-top:1px solid var(--line)}
+
+/* ---------- celular ---------- */
+@media (max-width:860px){
+  .app{display:block;height:100%}
+  .side{position:fixed;left:0;right:0;bottom:0;z-index:20;width:auto;flex-direction:row;justify-content:space-around;gap:0;padding:6px 6px 8px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px -10px rgba(40,20,100,.25)}
+  .side .brand,.side .btn-new,.side .sp,.side .user,.side .nav-cfg{display:none}
+  .side .nav{flex:1;flex-direction:row;justify-content:space-around}
+  .nav a{flex-direction:column;gap:2px;font-size:11px;padding:6px 2px;min-width:0;flex:1;justify-content:center;text-align:center;border-radius:12px;min-height:50px}
+  .nav a[aria-current="page"]{box-shadow:none;background:var(--primary-soft)}
+  .main{margin:0;height:100%;border-radius:0;box-shadow:none;padding-bottom:70px}
+  .top{padding:14px 16px}
+  .content{padding:18px 16px 28px}
+  .grid2,.cols{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi b{font-size:28px}
+  .card{padding:18px 16px}
+  .th{display:none}
+  .tr{grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;padding:14px 16px}
+  .tr .c-tel,.tr .c-ren{grid-column:1 / -1}
+  .kv{grid-template-columns:110px 1fr}
+  .kv2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .col,.col-s{flex-basis:86%}
+  .col-b{max-height:none}
+  .cal{display:none}
+  .cal-list{display:block}
+  .legend{gap:8px}
+  .hero-t h1{font-size:23px}
+  .btn-sm{min-height:44px}
+  .login{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;overflow-y:auto}
+  .l-brand{padding:28px 24px;gap:18px}
+  .l-brand h2{font-size:26px}
+  .l-brand .l-mini{display:none}
+  .l-form{padding:20px 20px 32px}
+  .mail-body{padding:20px}
+  .banner{padding:12px 16px}
+  .mail{margin:20px 12px 0;max-width:none}
+}
+
+
+/* ---------- cambio de pantalla sin JavaScript ---------- */
+.screen{display:none}
+.screen:target{display:block;height:100%}
+body:not(:has(.screen:target)) #login{display:block;height:100%}
+html,body{height:100%}
+button.link{background:none;border:0;padding:0;font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;color:var(--primary-ink);text-align:left}
+button.link:hover{text-decoration:underline}
+button.crumb{background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;min-height:44px;border:0;border-radius:14px;background:none;color:var(--ink);font:inherit;font-weight:500;text-align:left;cursor:pointer}
+.nav button:hover{background:#ebeef5}
+@media (max-width:860px){.nav button{flex-direction:column}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:auto}}
+
+</style>
+
+<section class="screen" id="login"><div class="login">
+  <section class="l-brand">
+    <a class="brand" href="#login">
+      <span class="logo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span>Renova
+    </a>
+    <div>
+      <h2>Tus clientes y sus renovaciones, siempre a tiempo.</h2>
+      <p>Lo que pasa esta semana, quién cumple años y qué trámite espera un documento, en un solo lugar.</p>
+    </div>
+    <div class="l-mini">
+      <span class="av">CM</span>
+      <span style="display:flex;flex-direction:column;line-height:1.3">
+        <b style="font-size:14px">Carlos Mendoza</b>
+        <small style="font-size:12.5px">Renovación en 4 meses</small>
+      </span>
+    </div>
+  </section>
+  <section class="l-form">
+    <div class="l-top">
+      <div class="lang" role="group" aria-label="Idioma"><button class="on" type="button" aria-pressed="true">ES</button><button type="button" aria-pressed="false">EN</button></div>
+    </div>
+    <div class="l-card">
+      <div>
+        <h1>Entrar a Renova</h1>
+        <p class="muted" style="margin-top:6px">Usa tu usuario y contraseña.</p>
+      </div>
+      <div class="field">
+        <label for="usuario">Usuario</label>
+        <input id="usuario" type="text" placeholder="hugo@ejemplo.com" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="clave">Contraseña</label>
+        <input id="clave" type="password" placeholder="••••••••••" autocomplete="off">
+      </div>
+      <button type="button" class="link">¿Olvidaste tu contraseña?</button>
+      <a class="btn btn-primary" style="min-height:50px;font-size:15px" href="#inicio">Entrar</a>
+      <p class="l-note">No hay registro público. Solo Hugo y Jessica tienen acceso.</p>
+    </div>
+  </section>
+</div>
+</section>
+
+<section class="screen" id="inicio"><div class="app">
+  <aside class="side">
+    <a class="brand" href="#inicio"><span class="logo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span>Renova</a>
+    <a class="btn btn-primary btn-new" href="#ficha"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nuevo cliente</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#inicio" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>Inicio</a>
+      <a href="#clientes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-3.4 3-5.5 6.5-5.5s6.1 2.1 6.5 5.5"/><path d="M16.5 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.8.7 2.8 2.3 3 4.7"/></svg>Clientes</a>
+      <a href="#tablero"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="5.5" height="17" rx="1.6"/><rect x="9.8" y="3.5" width="5.5" height="10" rx="1.6"/><rect x="16.5" y="3.5" width="4.5" height="13" rx="1.6"/></svg>Tablero</a>
+      <a href="#tareas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="m8 12.2 2.8 2.8L16.2 9"/></svg>Tareas</a>
+      <a href="#calendario"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendario</a>
+    </nav>
+    <div class="sp"></div>
+    <nav class="nav nav-cfg" aria-label="Ajustes">
+      <button type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Configuración</button>
+    </nav>
+    <div class="user"><span class="av">HR</span><span><b>Hugo Rossel</b><small>hugo@ejemplo.com</small></span></div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div>
+        <h1>Pendientes de la semana</h1>
+        <p class="sub">Semana del 30 de noviembre al 6 de diciembre</p>
+      </div>
+      <div class="sp"></div>
+      <a class="link" href="#correo">Ver el correo de los lunes</a>
+      <div class="lang" role="group" aria-label="Idioma"><button class="on" type="button" aria-pressed="true">ES</button><button type="button" aria-pressed="false">EN</button></div>
+    </header>
+
+    <div class="content">
+      <section class="kpis" aria-label="Resumen">
+        <div class="kpi"><small>Tareas</small><b>6</b><span>2 atrasadas</span></div>
+        <div class="kpi"><small>Renovaciones</small><b>3</b><span>en 4 y 6 meses</span></div>
+        <div class="kpi"><small>Cumpleaños</small><b>3</b><span>esta semana</span></div>
+        <div class="kpi"><small>Casos que esperan</small><b>2</b><span>necesitan algo de nosotros</span></div>
+      </section>
+
+      <div class="grid2">
+        <section class="card" aria-labelledby="h-tareas">
+          <div class="card-h"><h2 id="h-tareas">Tareas <span class="count">6</span></h2><a class="link" href="#tareas">Ver todas</a></div>
+          <div class="row">
+            <span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+            <div class="row-main"><span class="row-t">Confirmar fecha de cierre</span><span class="row-s">Laura Gómez · venció hace 3 días</span></div>
+            <span class="pill p-bad">Atrasada</span><span class="who">Hugo</span>
+          </div>
+          <div class="row">
+            <span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+            <div class="row-main"><span class="row-t">Enviar tasas a Wei Zhang</span><span class="row-s">Wei Zhang · venció ayer</span></div>
+            <span class="pill p-bad">Atrasada</span><span class="who">Jessica</span>
+          </div>
+          <div class="row">
+            <span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+            <div class="row-main"><span class="row-t">Enviar recordatorio de documentos</span><span class="row-s">Ana Beltrán · hoy</span></div>
+            <span class="pill p-warn">Hoy</span><span class="who">Jessica</span>
+          </div>
+          <div class="row">
+            <span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+            <div class="row-main"><span class="row-t">Llamar a Carlos el martes</span><span class="row-s">Carlos Mendoza · martes 1 de diciembre</span></div>
+            <span class="pill p-info">Esta semana</span><span class="who">Hugo</span>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-cumple">
+          <div class="card-h"><h2 id="h-cumple">Cumpleaños <span class="count">3</span></h2><a class="link" href="#calendario">Ver calendario</a></div>
+          <div class="row">
+            <span class="av">AB</span>
+            <div class="row-main"><span class="row-t">Ana Beltrán</span><span class="row-s">Mañana, martes 1 · prefiere español</span></div>
+            <div class="row-act">
+              <button type="button" class="btn btn-sm btn-wa"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.2 18.8z"/></svg>WhatsApp</button>
+              <a class="btn btn-sm btn-mail" href="#correo"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg>Correo</a>
+            </div>
+          </div>
+          <div class="row">
+            <span class="av">PS</span>
+            <div class="row-main"><span class="row-t">Priya Sharma</span><span class="row-s">Viernes 4 · prefiere inglés</span></div>
+            <div class="row-act">
+              <button type="button" class="btn btn-sm btn-wa"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.2 18.8z"/></svg>WhatsApp</button>
+              <a class="btn btn-sm btn-mail" href="#correo"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg>Correo</a>
+            </div>
+          </div>
+          <div class="row">
+            <span class="av">JP</span>
+            <div class="row-main"><span class="row-t">Jorge Pineda</span><span class="row-s">Sábado 5 · prefiere español</span></div>
+            <div class="row-act">
+              <button type="button" class="btn btn-sm btn-wa"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.2 18.8z"/></svg>WhatsApp</button>
+              <a class="btn btn-sm btn-mail" href="#correo"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg>Correo</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-renov">
+          <div class="card-h"><h2 id="h-renov">Renovaciones <span class="count">3</span></h2><a class="link" href="#clientes">Ver clientes</a></div>
+          <a class="row" href="#ficha" style="text-decoration:none;color:inherit">
+            <span class="av">CM</span>
+            <div class="row-main"><span class="row-t">Carlos Mendoza</span><span class="row-s">Hipoteca TD · vence el 2 de abril de 2027</span></div>
+            <span class="pill p-violet">en 4 meses</span>
+          </a>
+          <div class="row">
+            <span class="av">WZ</span>
+            <div class="row-main"><span class="row-t">Wei Zhang</span><span class="row-s">Hipoteca RBC · vence el 28 de marzo de 2027</span></div>
+            <span class="pill p-violet">en 4 meses</span>
+          </div>
+          <div class="row">
+            <span class="av">LG</span>
+            <div class="row-main"><span class="row-t">Laura Gómez</span><span class="row-s">Hipoteca Scotiabank · vence el 1 de junio de 2027</span></div>
+            <span class="pill p-info">en 6 meses</span>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-casos">
+          <div class="card-h"><h2 id="h-casos">Casos que esperan algo <span class="count">2</span></h2><a class="link" href="#tablero">Ver tablero</a></div>
+          <a class="row" href="#documentos" style="text-decoration:none;color:inherit">
+            <div class="row-main"><span class="row-t">Ana Beltrán · Compra</span><span class="row-s">Faltan 3 documentos desde hace 5 días</span></div>
+            <span class="pill p-bad">Falta documentos</span>
+          </a>
+          <div class="row">
+            <div class="row-main"><span class="row-t">Michael O'Brien · Renovación</span><span class="row-s">Esperando la oferta del prestamista</span></div>
+            <span class="pill p-warn">Espera al banco</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</section>
+
+<section class="screen" id="clientes"><div class="app">
+  <aside class="side">
+    <a class="brand" href="#inicio"><span class="logo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span>Renova</a>
+    <a class="btn btn-primary btn-new" href="#ficha"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nuevo cliente</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#inicio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>Inicio</a>
+      <a href="#clientes" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-3.4 3-5.5 6.5-5.5s6.1 2.1 6.5 5.5"/><path d="M16.5 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.8.7 2.8 2.3 3 4.7"/></svg>Clientes</a>
+      <a href="#tablero"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="5.5" height="17" rx="1.6"/><rect x="9.8" y="3.5" width="5.5" height="10" rx="1.6"/><rect x="16.5" y="3.5" width="4.5" height="13" rx="1.6"/></svg>Tablero</a>
+      <a href="#tareas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="m8 12.2 2.8 2.8L16.2 9"/></svg>Tareas</a>
+      <a href="#calendario"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendario</a>
+    </nav>
+    <div class="sp"></div>
+    <nav class="nav nav-cfg" aria-label="Ajustes">
+      <button type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Configuración</button>
+    </nav>
+    <div class="user"><span class="av">HR</span><span><b>Hugo Rossel</b><small>hugo@ejemplo.com</small></span></div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <h1>Clientes</h1>
+      <div class="sp"></div>
+      <button type="button" class="btn btn-line"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Exportar a Excel</button>
+      <a class="btn btn-primary" href="#ficha"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nuevo cliente</a>
+      <div class="lang" role="group" aria-label="Idioma"><button class="on" type="button" aria-pressed="true">ES</button><button type="button" aria-pressed="false">EN</button></div>
+    </header>
+
+    <div class="content fit">
+      <div class="toolbar">
+        <div class="search">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <label class="sr" for="buscar">Buscar cliente</label>
+          <input id="buscar" type="search" placeholder="Buscar por nombre, teléfono o correo">
+        </div>
+        <label class="sr" for="f-estado">Estado</label>
+        <select id="f-estado" class="select"><option>Activos e inactivos</option><option>Solo activos</option><option>Solo inactivos</option></select>
+        <label class="sr" for="f-prod">Tipo de producto</label>
+        <select id="f-prod" class="select"><option>Todos los productos</option><option>Hipoteca</option><option>Seguro de vida</option><option>Inversión</option><option>RESP</option></select>
+        <label class="sr" for="f-idioma">Idioma</label>
+        <select id="f-idioma" class="select"><option>Cualquier idioma</option><option>Español</option><option>Inglés</option></select>
+      </div>
+
+      <div class="tbl" role="list" aria-label="Lista de clientes">
+        <div class="tr th" role="presentation"><span>Cliente</span><span>Teléfono e idioma</span><span>Productos</span><span>Próxima renovación</span><span>Estado</span></div>
+
+        <a class="tr" href="#ficha" role="listitem">
+          <span class="cell-n"><span class="av">CM</span><span><b>Carlos Mendoza</b><small>carlos.mendoza@ejemplo.com</small></span></span>
+          <span class="c-tel">(416) 555-0142 · Español</span>
+          <span class="chips"><span class="pill p-violet">Hipoteca</span><span class="pill p-mute">Seguro de vida</span></span>
+          <span class="c-ren"><b style="font-weight:600">2 abr 2027</b> <span class="pill p-violet">en 4 meses</span></span>
+          <span><span class="pill p-ok">Activo</span></span>
+        </a>
+        <a class="tr" href="#ficha" role="listitem">
+          <span class="cell-n"><span class="av">AB</span><span><b>Ana Beltrán</b><small>ana.beltran@ejemplo.com</small></span></span>
+          <span class="c-tel">(905) 555-0177 · Español</span>
+          <span class="chips"><span class="pill p-info">Hipoteca en trámite</span></span>
+          <span class="c-ren muted">Sin fecha todavía</span>
+          <span><span class="pill p-ok">Activo</span></span>
+        </a>
+        <a class="tr" href="#ficha" role="listitem">
+          <span class="cell-n"><span class="av">PS</span><span><b>Priya Sharma</b><small>priya.sharma@ejemplo.com</small></span></span>
+          <span class="c-tel">(647) 555-0119 · English</span>
+          <span class="chips"><span class="pill p-mute">Seguro de vida</span></span>
+          <span class="c-ren muted">No aplica</span>
+          <span><span class="pill p-ok">Activo</span></span>
+        </a>
+        <a class="tr" href="#ficha" role="listitem">
+          <span class="cell-n"><span class="av">WZ</span><span><b>Wei Zhang</b><small>wei.zhang@ejemplo.com</small></span></span>
+          <span class="c-tel">(647) 555-0163 · English</span>
+          <span class="chips"><span class="pill p-violet">Hipoteca</span></span>
+          <span class="c-ren"><b style="font-weight:600">28 mar 2027</b> <span class="pill p-violet">en 4 meses</span></span>
+          <span><span class="pill p-ok">Activo</span></span>
+        </a>
+        <a class="tr" href="#ficha" role="listitem">
+          <span class="cell-n"><span class="av">HC</span><span><b>Henry Chung</b><small>henry.chung@ejemplo.com</small></span></span>
+          <span class="c-tel">(416) 555-0126 · English</span>
+          <span class="chips"><span class="pill p-violet">Hipoteca</span></span>
+          <span class="c-ren"><b style="font-weight:600">11 dic 2026</b> <span class="pill p-warn">en 11 días</span></span>
+          <span><span class="pill p-ok">Activo</span></span>
+        </a>
+        <a class="tr dim" href="#ficha" role="listitem">
+          <span class="cell-n"><span class="av">RA</span><span><b>Roberto Álvarez</b><small>roberto.alvarez@ejemplo.com</small></span></span>
+          <span class="c-tel">(416) 555-0105 · Español</span>
+          <span class="chips"><span class="pill p-mute">Hipoteca cerrada</span></span>
+          <span class="c-ren muted">No aplica</span>
+          <span><span class="pill p-mute">Inactivo</span></span>
+        </a>
+        <a class="tr dim" href="#ficha" role="listitem">
+          <span class="cell-n"><span class="av">JW</span><span><b>Jennifer Walsh</b><small>jennifer.walsh@ejemplo.com</small></span></span>
+          <span class="c-tel">(905) 555-0170 · English</span>
+          <span class="chips"><span class="pill p-mute">Seguro de vida</span></span>
+          <span class="c-ren muted">No aplica</span>
+          <span><span class="pill p-mute">Inactivo</span></span>
+        </a>
+      </div>
+      <div class="pager"><span>Mostrando 7 de 48 clientes (los inactivos se ven atenuados)</span><span>Página 1 de 5</span></div>
+    </div>
+  </main>
+</div>
+</section>
+
+<section class="screen" id="ficha"><div class="app">
+  <aside class="side">
+    <a class="brand" href="#inicio"><span class="logo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span>Renova</a>
+    <a class="btn btn-primary btn-new" href="#ficha"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nuevo cliente</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#inicio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>Inicio</a>
+      <a href="#clientes" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-3.4 3-5.5 6.5-5.5s6.1 2.1 6.5 5.5"/><path d="M16.5 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.8.7 2.8 2.3 3 4.7"/></svg>Clientes</a>
+      <a href="#tablero"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="5.5" height="17" rx="1.6"/><rect x="9.8" y="3.5" width="5.5" height="10" rx="1.6"/><rect x="16.5" y="3.5" width="4.5" height="13" rx="1.6"/></svg>Tablero</a>
+      <a href="#tareas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="m8 12.2 2.8 2.8L16.2 9"/></svg>Tareas</a>
+      <a href="#calendario"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendario</a>
+    </nav>
+    <div class="sp"></div>
+    <nav class="nav nav-cfg" aria-label="Ajustes">
+      <button type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Configuración</button>
+    </nav>
+    <div class="user"><span class="av">HR</span><span><b>Hugo Rossel</b><small>hugo@ejemplo.com</small></span></div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <a class="crumb" href="#clientes"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Clientes</a>
+      <div class="sp"></div>
+      <div class="lang" role="group" aria-label="Idioma"><button class="on" type="button" aria-pressed="true">ES</button><button type="button" aria-pressed="false">EN</button></div>
+    </header>
+
+    <div class="content">
+      <section class="card">
+        <div class="hero">
+          <span class="av av-lg">CM</span>
+          <div class="hero-t">
+            <h1>Carlos Mendoza</h1>
+            <div class="chips"><span class="pill p-ok">Activo</span><span class="pill p-mute">Habla español</span><span class="pill p-violet">Renovación en 4 meses</span></div>
+          </div>
+          <div class="hero-a">
+            <button type="button" class="btn btn-wa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.2 18.8z"/></svg>WhatsApp</button>
+            <a class="btn btn-mail" href="#correo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg>Correo</a>
+            <button type="button" class="btn btn-line">Editar</button>
+            <button type="button" class="btn btn-danger"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4.5" rx="1.5"/><path d="M5 8.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5M10 12.5h4"/></svg>Archivar</button>
+          </div>
+        </div>
+        <p class="row-s" style="margin-top:12px">"Archivar" pasa al cliente a inactivo y lo deja visible con el filtro. En Renova nada se borra.</p>
+      </section>
+
+      <div class="cols">
+        <div class="stack">
+          <section class="card" aria-labelledby="h-contacto">
+            <h2 id="h-contacto">Contacto</h2>
+            <dl class="kv">
+              <dt>Teléfono / WhatsApp</dt><dd>(416) 555-0142</dd>
+              <dt>Correo</dt><dd>carlos.mendoza@ejemplo.com</dd>
+              <dt>Dirección</dt><dd>45 Birchwood Dr, Mississauga, ON</dd>
+              <dt>Cumpleaños</dt><dd>14 de mayo</dd>
+              <dt>Idioma</dt><dd>Español</dd>
+            </dl>
+          </section>
+          <section class="card" aria-labelledby="h-familia">
+            <h2 id="h-familia">Familia</h2>
+            <dl class="kv">
+              <dt>Pareja</dt><dd>Lucía Herrera</dd>
+              <dt>Hijos</dt><dd>Mateo (8 años) y Camila (5 años)</dd>
+            </dl>
+          </section>
+          <section class="card" aria-labelledby="h-ref">
+            <h2 id="h-ref">Referido por</h2>
+            <dl class="kv">
+              <dt>Quién lo refirió</dt><dd>Roberto Salinas (agente inmobiliario)</dd>
+              <dt>Cliente desde</dt><dd>Marzo de 2022</dd>
+            </dl>
+          </section>
+        </div>
+
+        <div class="stack">
+          <section class="card" aria-labelledby="h-prod">
+            <div class="card-h"><h2 id="h-prod">Productos</h2><button type="button" class="btn btn-sm btn-line"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Agregar producto</button></div>
+
+            <div class="prod">
+              <div class="prod-h"><h3>Hipoteca</h3><span class="pill p-violet">Renueva el 2 de abril de 2027 · en 4 meses</span></div>
+              <div class="kv2">
+                <div><small>Prestamista</small><b>TD</b></div>
+                <div><small>Monto</small><b>$485,000</b></div>
+                <div><small>Tasa</small><b>4.59 %</b></div>
+                <div><small>Tipo de tasa</small><b>Fija</b></div>
+                <div><small>Plazo</small><b>5 años</b></div>
+                <div><small>Inicio</small><b>2 abr 2022</b></div>
+                <div style="grid-column:1 / -1"><small>Propiedad</small><b>45 Birchwood Dr, Mississauga, ON</b></div>
+              </div>
+              <div style="margin-top:14px"><a class="link" href="#documentos">Ver caso de renovación y documentos</a></div>
+            </div>
+
+            <div class="prod">
+              <div class="prod-h"><h3>Seguro de vida</h3><span class="pill p-ok">Vigente</span></div>
+              <div class="kv2">
+                <div><small>Aseguradora</small><b>Sun Life</b></div>
+                <div><small>Cobertura</small><b>$500,000</b></div>
+                <div><small>Prima mensual</small><b>$62</b></div>
+              </div>
+            </div>
+
+          </section>
+
+          <section class="card" aria-labelledby="h-notas">
+            <h2 id="h-notas">Notas</h2>
+            <div class="addnote">
+              <label class="sr" for="nota">Nueva nota</label>
+              <input id="nota" type="text" placeholder="Escribe una nota sobre este cliente">
+              <button type="button" class="btn btn-primary">Guardar nota</button>
+            </div>
+            <div style="margin-top:8px">
+              <div class="note"><span class="av av-sm">HR</span><div><p>Quiere comparar tasas con otro banco antes de renovar. Le prometí una llamada el martes.</p><small class="muted">Hugo · 12 de noviembre de 2026</small></div></div>
+              <div class="note"><span class="av av-sm av-j">JF</span><div><p>Mandó una foto de la carta del banco por WhatsApp. Le pedí que la suba a Scarlett.</p><small class="muted">Jessica · 2 de noviembre de 2026</small></div></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</section>
+
+<section class="screen" id="tablero"><div class="app">
+  <aside class="side">
+    <a class="brand" href="#inicio"><span class="logo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span>Renova</a>
+    <a class="btn btn-primary btn-new" href="#ficha"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nuevo cliente</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#inicio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>Inicio</a>
+      <a href="#clientes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-3.4 3-5.5 6.5-5.5s6.1 2.1 6.5 5.5"/><path d="M16.5 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.8.7 2.8 2.3 3 4.7"/></svg>Clientes</a>
+      <a href="#tablero" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="5.5" height="17" rx="1.6"/><rect x="9.8" y="3.5" width="5.5" height="10" rx="1.6"/><rect x="16.5" y="3.5" width="4.5" height="13" rx="1.6"/></svg>Tablero</a>
+      <a href="#tareas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="m8 12.2 2.8 2.8L16.2 9"/></svg>Tareas</a>
+      <a href="#calendario"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendario</a>
+    </nav>
+    <div class="sp"></div>
+    <nav class="nav nav-cfg" aria-label="Ajustes">
+      <button type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Configuración</button>
+    </nav>
+    <div class="user"><span class="av">HR</span><span><b>Hugo Rossel</b><small>hugo@ejemplo.com</small></span></div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div>
+        <h1>Tablero de casos</h1>
+        <p class="sub">Casos en curso: cada tarjeta es un trámite, no un cliente</p>
+      </div>
+      <div class="sp"></div>
+      <button type="button" class="btn btn-primary"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nuevo caso</button>
+      <div class="lang" role="group" aria-label="Idioma"><button class="on" type="button" aria-pressed="true">ES</button><button type="button" aria-pressed="false">EN</button></div>
+    </header>
+
+    <div class="content fit">
+      <div class="toolbar">
+        <div class="search">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <label class="sr" for="buscar">Buscar caso</label>
+          <input id="buscar" type="search" placeholder="Buscar caso o cliente">
+        </div>
+        <label class="sr" for="f-tipo">Tipo de caso</label>
+        <select id="f-tipo" class="select"><option>Todos los tipos</option><option>Compra</option><option>Renovación</option><option>Refinanciamiento</option><option>Seguro</option></select>
+        <label class="sr" for="f-resp">Responsable</label>
+        <select id="f-resp" class="select"><option>Hugo y Jessica</option><option>Hugo</option><option>Jessica</option></select>
+      </div>
+
+      <div class="board" role="list" aria-label="Etapas del tablero">
+
+        <section class="col" role="listitem" aria-label="Nuevo">
+          <div class="col-h"><h3>Nuevo</h3><span class="count">2</span></div>
+          <div class="col-b">
+            <div class="case"><span><span class="pill p-violet">Compra</span></span><b>Jorge Pineda</b><p>Llegó por Instagram el 28 de nov. Falta llamarlo.</p><div class="case-f"><span class="who">Jessica</span><span class="row-s">Hoy</span></div></div>
+            <div class="case"><span><span class="pill p-mute">Seguro</span></span><b>Rita Castillo</b><p>Referida por Roberto Salinas. Quiere seguro de vida.</p><div class="case-f"><span class="who">Jessica</span><span class="row-s">29 nov</span></div></div>
+          </div>
+        </section>
+
+        <section class="col" role="listitem" aria-label="Contactado">
+          <div class="col-h"><h3>Contactado</h3><span class="count">2</span></div>
+          <div class="col-b">
+            <div class="case"><span><span class="pill p-mute">Seguro</span></span><b>Priya Sharma</b><p>Esperando que firme la solicitud.</p><div class="case-f"><span class="who">Hugo</span><span class="pill p-warn">Espera al cliente</span></div></div>
+            <div class="case"><span><span class="pill p-info">Renovación</span></span><b>Henry Chung</b><p>Mensaje enviado el 27 de nov. Renueva el 11 de dic.</p><div class="case-f"><span class="who">Jessica</span><span class="pill p-bad">Vence pronto</span></div></div>
+          </div>
+        </section>
+
+        <section class="col" role="listitem" aria-label="Llamada de apertura">
+          <div class="col-h"><h3>Llamada de apertura</h3><span class="count">1</span></div>
+          <div class="col-b">
+            <div class="case"><span><span class="pill p-violet">Compra</span></span><b>Sofía Ramírez</b><p>Llamada el jueves 3 de dic a las 10:00.</p><div class="case-f"><span class="who">Hugo</span><span class="row-s">Jue 3 dic</span></div></div>
+          </div>
+        </section>
+
+        <section class="col" role="listitem" aria-label="En revisión">
+          <div class="col-h"><h3>En revisión</h3><span class="count">2</span></div>
+          <div class="col-b">
+            <a class="case" href="#documentos" style="border-color:#efc1bc"><span><span class="pill p-violet">Compra</span></span><b>Ana Beltrán</b><p>3 de 6 documentos recibidos.</p><div class="case-f"><span class="who">Jessica</span><span class="pill p-bad">Faltan 3</span></div></a>
+            <div class="case"><span><span class="pill p-warn">Refinanciamiento</span></span><b>Wei Zhang</b><p>Esperando la tasación de la casa.</p><div class="case-f"><span class="who">Hugo</span><span class="pill p-warn">Espera al banco</span></div></div>
+          </div>
+        </section>
+
+        <section class="col col-s" role="listitem" aria-label="Aprobado">
+          <div class="col-h"><h3>Aprobado</h3><span class="count">1</span></div>
+          <p class="col-note">Trámite en Scarlett</p>
+          <div class="col-b">
+            <div class="case case-c"><b>Marta Quispe</b><p>Compra · aprobada el 25 nov</p></div>
+          </div>
+        </section>
+
+        <section class="col col-s" role="listitem" aria-label="Por desembolsar">
+          <div class="col-h"><h3>Por desembolsar</h3><span class="count">1</span></div>
+          <p class="col-note">Trámite en Scarlett</p>
+          <div class="col-b">
+            <div class="case case-c"><b>Daniela Ríos</b><p>Compra · cierre el 15 dic</p></div>
+          </div>
+        </section>
+
+        <section class="col col-s" role="listitem" aria-label="Desembolsado">
+          <div class="col-h"><h3>Desembolsado</h3><span class="count">2</span></div>
+          <p class="col-note">Trámite en Scarlett · últimos 30 días</p>
+          <div class="col-b">
+            <div class="case case-c"><b>Elena Ortiz</b><p>Compra · 20 nov</p></div>
+            <div class="case case-c"><b>Samir Khan</b><p>Renovación · 12 nov</p></div>
+          </div>
+        </section>
+      </div>
+      <p class="row-s">Las etapas con borde punteado se tramitan en Scarlett. Aquí solo se actualiza la etapa a mano. En el celular se ve una etapa a la vez: se desliza hacia el lado.</p>
+    </div>
+  </main>
+</div>
+</section>
+
+<section class="screen" id="documentos"><div class="app">
+  <aside class="side">
+    <a class="brand" href="#inicio"><span class="logo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span>Renova</a>
+    <a class="btn btn-primary btn-new" href="#ficha"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nuevo cliente</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#inicio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>Inicio</a>
+      <a href="#clientes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-3.4 3-5.5 6.5-5.5s6.1 2.1 6.5 5.5"/><path d="M16.5 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.8.7 2.8 2.3 3 4.7"/></svg>Clientes</a>
+      <a href="#tablero" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="5.5" height="17" rx="1.6"/><rect x="9.8" y="3.5" width="5.5" height="10" rx="1.6"/><rect x="16.5" y="3.5" width="4.5" height="13" rx="1.6"/></svg>Tablero</a>
+      <a href="#tareas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="m8 12.2 2.8 2.8L16.2 9"/></svg>Tareas</a>
+      <a href="#calendario"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendario</a>
+    </nav>
+    <div class="sp"></div>
+    <nav class="nav nav-cfg" aria-label="Ajustes">
+      <button type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Configuración</button>
+    </nav>
+    <div class="user"><span class="av">HR</span><span><b>Hugo Rossel</b><small>hugo@ejemplo.com</small></span></div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <a class="crumb" href="#tablero"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Tablero</a>
+      <div class="sp"></div>
+      <div class="lang" role="group" aria-label="Idioma"><button class="on" type="button" aria-pressed="true">ES</button><button type="button" aria-pressed="false">EN</button></div>
+    </header>
+
+    <div class="content">
+      <div class="hero">
+        <span class="av av-lg">AB</span>
+        <div class="hero-t">
+          <h1>Ana Beltrán · Compra de vivienda</h1>
+          <div class="chips"><span class="pill p-violet">Compra</span><span class="pill p-mute">Etapa: En revisión</span><span class="pill p-bad">Faltan 3 documentos</span></div>
+        </div>
+      </div>
+
+      <div class="cols" style="grid-template-columns:minmax(0,7fr) minmax(0,6fr)">
+        <section class="card" aria-labelledby="h-docs">
+          <div class="card-h"><h2 id="h-docs">Documentos del caso</h2><span class="muted" style="font-size:13.5px">3 de 6 recibidos</span></div>
+          <div class="bar" role="img" aria-label="3 de 6 documentos recibidos"><i style="width:50%"></i></div>
+          <p class="row-s" style="margin-bottom:6px">Aquí solo se anota el estado. Los archivos se suben a Scarlett, nunca a Renova.</p>
+
+          <div class="doc">
+            <span class="doc-i ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+            <div class="row-main"><span class="row-t">Identificación con foto</span><span class="row-s">Recibido el 21 de noviembre</span></div>
+            <span class="pill p-ok">Recibido</span>
+          </div>
+          <div class="doc">
+            <span class="doc-i ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+            <div class="row-main"><span class="row-t">Últimos 2 talones de pago</span><span class="row-s">Recibido el 21 de noviembre</span></div>
+            <span class="pill p-ok">Recibido</span>
+          </div>
+          <div class="doc">
+            <span class="doc-i ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+            <div class="row-main"><span class="row-t">Prueba del pago inicial</span><span class="row-s">Recibido el 24 de noviembre</span></div>
+            <span class="pill p-ok">Recibido</span>
+          </div>
+          <div class="doc">
+            <span class="doc-i no"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v7M12 17.5v.5"/></svg></span>
+            <div class="row-main"><span class="row-t">Carta de empleo</span><span class="row-s">Pedida hace 5 días</span></div>
+            <span class="pill p-bad">Falta</span>
+          </div>
+          <div class="doc">
+            <span class="doc-i no"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v7M12 17.5v.5"/></svg></span>
+            <div class="row-main"><span class="row-t">Notice of Assessment (NOA) 2025</span><span class="row-s">Pedido hace 5 días</span></div>
+            <span class="pill p-bad">Falta</span>
+          </div>
+          <div class="doc">
+            <span class="doc-i no"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v7M12 17.5v.5"/></svg></span>
+            <div class="row-main"><span class="row-t">Oferta de compra firmada</span><span class="row-s">Pedida hace 2 días</span></div>
+            <span class="pill p-bad">Falta</span>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-msg">
+          <div class="card-h"><h2 id="h-msg">Recordatorio listo para enviar</h2></div>
+          <p class="row-s" style="margin-bottom:12px">Así lo recibiría Ana. Sale a nombre de Hugo y ya trae el enlace de Scarlett.</p>
+          <div class="msg">
+            <div class="msg-h"><span><b>De:</b> Hugo Rossel</span><span><b>Para:</b> Ana Beltrán</span><span><b>Asunto:</b> Documentos pendientes para tu hipoteca</span></div>
+            <p>Hola Ana, ¡buenos días! Soy Hugo Rossel.</p>
+            <p>Para avanzar con tu solicitud de hipoteca todavía nos faltan estos documentos:</p>
+            <ul>
+              <li>Carta de empleo</li>
+              <li>Notice of Assessment (NOA) 2025</li>
+              <li>Oferta de compra firmada</li>
+            </ul>
+            <p>Por favor súbelos directamente en Scarlett con este enlace seguro: <code>[enlace de Scarlett]</code></p>
+            <p>Así quedan en el lugar correcto y tu información está protegida. Te pido que no los mandes por WhatsApp ni por correo.</p>
+            <p>Si tienes dudas, escríbeme. ¡Gracias!<br>Hugo Rossel</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+            <button type="button" class="btn btn-wa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.2 18.8z"/></svg>Enviar por WhatsApp</button>
+            <button type="button" class="btn btn-mail"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg>Enviar por correo</button>
+          </div>
+          <div style="margin-top:12px"><button type="button" class="btn btn-primary"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 10 14M21 4l-6.5 17-3.5-7-7-3.5z"/></svg>Enviar recordatorio</button></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</section>
+
+<section class="screen" id="tareas"><div class="app">
+  <aside class="side">
+    <a class="brand" href="#inicio"><span class="logo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span>Renova</a>
+    <a class="btn btn-primary btn-new" href="#ficha"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nuevo cliente</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#inicio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>Inicio</a>
+      <a href="#clientes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-3.4 3-5.5 6.5-5.5s6.1 2.1 6.5 5.5"/><path d="M16.5 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.8.7 2.8 2.3 3 4.7"/></svg>Clientes</a>
+      <a href="#tablero"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="5.5" height="17" rx="1.6"/><rect x="9.8" y="3.5" width="5.5" height="10" rx="1.6"/><rect x="16.5" y="3.5" width="4.5" height="13" rx="1.6"/></svg>Tablero</a>
+      <a href="#tareas" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="m8 12.2 2.8 2.8L16.2 9"/></svg>Tareas</a>
+      <a href="#calendario"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendario</a>
+    </nav>
+    <div class="sp"></div>
+    <nav class="nav nav-cfg" aria-label="Ajustes">
+      <button type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Configuración</button>
+    </nav>
+    <div class="user"><span class="av">HR</span><span><b>Hugo Rossel</b><small>hugo@ejemplo.com</small></span></div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <h1>Tareas y recordatorios</h1>
+      <div class="sp"></div>
+      <button type="button" class="btn btn-primary"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nueva tarea</button>
+      <div class="lang" role="group" aria-label="Idioma"><button class="on" type="button" aria-pressed="true">ES</button><button type="button" aria-pressed="false">EN</button></div>
+    </header>
+
+    <div class="content fit">
+      <div class="toolbar">
+        <div class="tabs" role="group" aria-label="Filtrar tareas">
+          <button class="tab" type="button" aria-pressed="false">Hoy <span class="count">2</span></button>
+          <button class="tab on" type="button" aria-pressed="true">Esta semana <span class="count">4</span></button>
+          <button class="tab" type="button" aria-pressed="false">Atrasadas <span class="count">2</span></button>
+        </div>
+        <div class="sp"></div>
+        <label class="sr" for="f-quien">Quién la hace</label>
+        <select id="f-quien" class="select"><option>Hugo y Jessica</option><option>Solo Hugo</option><option>Solo Jessica</option></select>
+      </div>
+
+      <section class="card" aria-label="Lista de tareas">
+        <div class="tgroup">Hoy · lunes 30 de noviembre</div>
+        <div class="task">
+          <span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <div class="row-main" style="flex:1 1 240px"><span class="row-t">Enviar recordatorio de documentos</span><span class="row-s">Cliente: <a class="link" href="#documentos">Ana Beltrán</a></span></div>
+          <div class="task-meta"><span class="pill p-warn">Hoy</span><span class="who">Jessica</span></div>
+        </div>
+        <div class="task">
+          <span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <div class="row-main" style="flex:1 1 240px"><span class="row-t">Llamar por su renovación</span><span class="row-s">Cliente: <a class="link" href="#ficha">Michael O'Brien</a></span></div>
+          <div class="task-meta"><span class="pill p-warn">Hoy</span><span class="who">Hugo</span></div>
+        </div>
+        <div class="task is-done">
+          <span class="chk done" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <div class="row-main" style="flex:1 1 240px"><span class="row-t">Mandar tasas de interés</span><span class="row-s">Cliente: Henry Chung</span></div>
+          <div class="task-meta"><span class="pill p-ok">Hecha</span><span class="who">Hugo</span></div>
+        </div>
+
+        <div class="tgroup" style="margin-top:18px">Martes 1 de diciembre</div>
+        <div class="task">
+          <span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <div class="row-main" style="flex:1 1 240px"><span class="row-t">Llamar a Carlos el martes</span><span class="row-s">Cliente: <a class="link" href="#ficha">Carlos Mendoza</a></span></div>
+          <div class="task-meta"><span class="pill p-info">Esta semana</span><span class="who">Hugo</span></div>
+        </div>
+
+
+
+        <div class="tgroup" style="margin-top:18px">Viernes 4 de diciembre</div>
+        <div class="task">
+          <span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <div class="row-main" style="flex:1 1 240px"><span class="row-t">Felicitar por su cumpleaños</span><span class="row-s">Cliente: Priya Sharma</span></div>
+          <div class="task-meta"><span class="pill p-info">Esta semana</span><span class="who">Jessica</span></div>
+        </div>
+
+        <div class="tgroup" style="margin-top:18px;color:var(--bad)">Atrasadas</div>
+        <div class="task">
+          <span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <div class="row-main" style="flex:1 1 240px"><span class="row-t">Confirmar fecha de cierre</span><span class="row-s">Cliente: Laura Gómez · venció el 27 de noviembre</span></div>
+          <div class="task-meta"><span class="pill p-bad">Atrasada 3 días</span><span class="who">Hugo</span></div>
+        </div>
+        <div class="task">
+          <span class="chk" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <div class="row-main" style="flex:1 1 240px"><span class="row-t">Enviar tasas a Wei Zhang</span><span class="row-s">Cliente: Wei Zhang · venció el 29 de noviembre</span></div>
+          <div class="task-meta"><span class="pill p-bad">Atrasada 1 día</span><span class="who">Jessica</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</section>
+
+<section class="screen" id="calendario"><div class="app">
+  <aside class="side">
+    <a class="brand" href="#inicio"><span class="logo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span>Renova</a>
+    <a class="btn btn-primary btn-new" href="#ficha"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nuevo cliente</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#inicio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>Inicio</a>
+      <a href="#clientes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-3.4 3-5.5 6.5-5.5s6.1 2.1 6.5 5.5"/><path d="M16.5 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.8.7 2.8 2.3 3 4.7"/></svg>Clientes</a>
+      <a href="#tablero"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="5.5" height="17" rx="1.6"/><rect x="9.8" y="3.5" width="5.5" height="10" rx="1.6"/><rect x="16.5" y="3.5" width="4.5" height="13" rx="1.6"/></svg>Tablero</a>
+      <a href="#tareas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="m8 12.2 2.8 2.8L16.2 9"/></svg>Tareas</a>
+      <a href="#calendario" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendario</a>
+    </nav>
+    <div class="sp"></div>
+    <nav class="nav nav-cfg" aria-label="Ajustes">
+      <button type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Configuración</button>
+    </nav>
+    <div class="user"><span class="av">HR</span><span><b>Hugo Rossel</b><small>hugo@ejemplo.com</small></span></div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <h1>Calendario</h1>
+      <div class="sp"></div>
+      <div class="lang" role="group" aria-label="Idioma"><button class="on" type="button" aria-pressed="true">ES</button><button type="button" aria-pressed="false">EN</button></div>
+    </header>
+
+    <div class="content">
+      <div class="toolbar">
+        <button type="button" class="btn btn-line btn-sm"  aria-label="Mes anterior"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <h2 style="min-width:150px;text-align:center">Diciembre 2026</h2>
+        <button type="button" class="btn btn-line btn-sm"  aria-label="Mes siguiente"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        <div class="sp"></div>
+        <div class="legend" aria-label="Leyenda">
+          <span class="ev ev-b" style="margin:0;font-size:12.5px;padding:5px 10px">Cumpleaños</span>
+          <span class="ev ev-r" style="margin:0;font-size:12.5px;padding:5px 10px">Renovación</span>
+          <span class="ev ev-t" style="margin:0;font-size:12.5px;padding:5px 10px">Tarea</span>
+        </div>
+      </div>
+
+      <div class="cal" role="grid" aria-label="Diciembre 2026">
+        <div class="dow">Lun</div><div class="dow">Mar</div><div class="dow">Mié</div><div class="dow">Jue</div><div class="dow">Vie</div><div class="dow">Sáb</div><div class="dow">Dom</div>
+
+        <div class="day off"><span class="n">30 nov <span class="pill p-violet">Hoy</span></span></div>
+        <div class="day"><span class="n">1</span><span class="ev ev-b">Cumple · Ana B.</span><span class="ev ev-t">Tarea · Llamar a Carlos</span></div>
+        <div class="day"><span class="n">2</span></div>
+        <div class="day"><span class="n">3</span></div>
+        <div class="day"><span class="n">4</span><span class="ev ev-b">Cumple · Priya S.</span><span class="ev ev-t">Tarea · Felicitar a Priya</span></div>
+        <div class="day"><span class="n">5</span><span class="ev ev-b">Cumple · Jorge P.</span></div>
+        <div class="day"><span class="n">6</span></div>
+
+        <div class="day"><span class="n">7</span></div>
+        <div class="day"><span class="n">8</span><span class="ev ev-t">Tarea · Llamar a Wei</span></div>
+        <div class="day"><span class="n">9</span></div>
+        <div class="day"><span class="n">10</span></div>
+        <div class="day"><span class="n">11</span><span class="ev ev-r">Renov. · Henry C.</span></div>
+        <div class="day"><span class="n">12</span></div>
+        <div class="day"><span class="n">13</span></div>
+
+        <div class="day"><span class="n">14</span></div>
+        <div class="day"><span class="n">15</span><span class="ev ev-b">Cumple · Wei Z.</span></div>
+        <div class="day"><span class="n">16</span></div>
+        <div class="day"><span class="n">17</span><span class="ev ev-t">Tarea · Llamar a Laura</span></div>
+        <div class="day"><span class="n">18</span><span class="ev ev-r">Renov. · Pablo S.</span></div>
+        <div class="day"><span class="n">19</span></div>
+        <div class="day"><span class="n">20</span></div>
+
+        <div class="day"><span class="n">21</span><span class="ev ev-t">Tarea · Felicitaciones de fin de año</span></div>
+        <div class="day"><span class="n">22</span><span class="ev ev-b">Cumple · Laura G.</span></div>
+        <div class="day"><span class="n">23</span></div>
+        <div class="day"><span class="n">24</span></div>
+        <div class="day"><span class="n">25</span></div>
+        <div class="day"><span class="n">26</span></div>
+        <div class="day"><span class="n">27</span></div>
+
+        <div class="day"><span class="n">28</span></div>
+        <div class="day"><span class="n">29</span><span class="ev ev-r">Renov. · Nadia A.</span></div>
+        <div class="day"><span class="n">30</span></div>
+        <div class="day"><span class="n">31</span></div>
+        <div class="day off"><span class="n">1 ene</span></div>
+        <div class="day off"><span class="n">2 ene</span></div>
+        <div class="day off"><span class="n">3 ene</span></div>
+      </div>
+
+      <section class="cal-list" aria-label="Lista por día">
+        <div class="dlist"><div class="dd"><small>Lun</small><b>30</b></div><div class="evs"><span class="pill p-violet">Hoy</span><span class="ev ev-t">Tarea · Enviar recordatorio a Ana</span><span class="ev ev-t">Tarea · Llamar a Michael</span></div></div>
+        <div class="dlist"><div class="dd"><small>Mar</small><b>1</b></div><div class="evs"><span class="ev ev-b">Cumpleaños · Ana Beltrán</span><span class="ev ev-t">Tarea · Llamar a Carlos</span></div></div>
+        <div class="dlist"><div class="dd"><small>Vie</small><b>4</b></div><div class="evs"><span class="ev ev-b">Cumpleaños · Priya Sharma</span><span class="ev ev-t">Tarea · Felicitar a Priya</span></div></div>
+        <div class="dlist"><div class="dd"><small>Sáb</small><b>5</b></div><div class="evs"><span class="ev ev-b">Cumpleaños · Jorge Pineda</span></div></div>
+        <div class="dlist"><div class="dd"><small>Mar</small><b>8</b></div><div class="evs"><span class="ev ev-t">Tarea · Llamar a Wei Zhang</span></div></div>
+        <div class="dlist"><div class="dd"><small>Vie</small><b>11</b></div><div class="evs"><span class="ev ev-r">Renovación · Henry Chung</span></div></div>
+        <div class="dlist"><div class="dd"><small>Mar</small><b>15</b></div><div class="evs"><span class="ev ev-b">Cumpleaños · Wei Zhang</span></div></div>
+        <div class="dlist"><div class="dd"><small>Jue</small><b>17</b></div><div class="evs"><span class="ev ev-t">Tarea · Llamar a Laura Gómez</span></div></div>
+        <div class="dlist"><div class="dd"><small>Vie</small><b>18</b></div><div class="evs"><span class="ev ev-r">Renovación · Pablo Soto</span></div></div>
+        <div class="dlist"><div class="dd"><small>Lun</small><b>21</b></div><div class="evs"><span class="ev ev-t">Tarea · Felicitaciones de fin de año</span></div></div>
+        <div class="dlist"><div class="dd"><small>Mar</small><b>22</b></div><div class="evs"><span class="ev ev-b">Cumpleaños · Laura Gómez</span></div></div>
+        <div class="dlist"><div class="dd"><small>Mar</small><b>29</b></div><div class="evs"><span class="ev ev-r">Renovación · Nadia Ali</span></div></div>
+      </section>
+    </div>
+  </main>
+</div>
+</section>
+
+<section class="screen" id="correo"><div class="mailbg">
+  <div class="banner">
+    <a href="#inicio" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Volver a Renova</a>
+    <span>Vista de ejemplo: así se vería el correo que llega cada lunes. No se envía nada.</span>
+  </div>
+
+  <div class="mail-wrap"><article class="mail" aria-label="Correo de ejemplo">
+    <div class="mail-meta">
+      <span><b>De:</b> Renova</span>
+      <span><b>Para:</b> Hugo Rossel, Jessica Fernández de Córdova</span>
+      <span><b>Asunto:</b> Tu semana en Renova: 30 de nov al 6 de dic</span>
+      <span>Lunes 30 de noviembre, 7:00</span>
+    </div>
+
+    <div class="mail-body">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="logo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span>
+        <b style="font-size:20px;font-weight:800">Renova</b>
+      </div>
+      <div>
+        <h1 style="font-size:24px;letter-spacing:-.03em">Buenos días, Hugo y Jessica</h1>
+        <p class="muted" style="margin-top:6px">Esto es lo que toca esta semana: 6 tareas, 3 renovaciones, 3 cumpleaños y 2 casos que esperan algo.</p>
+      </div>
+
+      <section class="mail-sec">
+        <h2>Tareas <span class="count">6</span></h2>
+        <div class="row"><div class="row-main"><span class="row-t">Confirmar fecha de cierre · Laura Gómez</span><span class="row-s">Hugo</span></div><span class="pill p-bad">Atrasada</span></div>
+        <div class="row"><div class="row-main"><span class="row-t">Enviar tasas a Wei Zhang</span><span class="row-s">Jessica</span></div><span class="pill p-bad">Atrasada</span></div>
+        <div class="row"><div class="row-main"><span class="row-t">Enviar recordatorio de documentos · Ana Beltrán</span><span class="row-s">Jessica</span></div><span class="pill p-warn">Hoy</span></div>
+        <div class="row"><div class="row-main"><span class="row-t">Llamar a Carlos el martes · Carlos Mendoza</span><span class="row-s">Hugo</span></div><span class="pill p-info">Martes</span></div>
+        <p class="row-s" style="padding-top:8px">y 2 tareas más esta semana</p>
+      </section>
+
+      <section class="mail-sec">
+        <h2>Renovaciones <span class="count">3</span></h2>
+        <div class="row"><div class="row-main"><span class="row-t">Carlos Mendoza · Hipoteca TD</span><span class="row-s">Vence el 2 de abril de 2027</span></div><span class="pill p-violet">en 4 meses</span></div>
+        <div class="row"><div class="row-main"><span class="row-t">Wei Zhang · Hipoteca RBC</span><span class="row-s">Vence el 28 de marzo de 2027</span></div><span class="pill p-violet">en 4 meses</span></div>
+        <div class="row"><div class="row-main"><span class="row-t">Laura Gómez · Hipoteca Scotiabank</span><span class="row-s">Vence el 1 de junio de 2027</span></div><span class="pill p-info">en 6 meses</span></div>
+      </section>
+
+      <section class="mail-sec">
+        <h2>Cumpleaños <span class="count">3</span></h2>
+        <div class="row"><div class="row-main"><span class="row-t">Ana Beltrán</span><span class="row-s">Martes 1 de diciembre</span></div><span class="pill p-warn">Cumpleaños</span></div>
+        <div class="row"><div class="row-main"><span class="row-t">Priya Sharma</span><span class="row-s">Viernes 4 de diciembre</span></div><span class="pill p-warn">Cumpleaños</span></div>
+        <div class="row"><div class="row-main"><span class="row-t">Jorge Pineda</span><span class="row-s">Sábado 5 de diciembre</span></div><span class="pill p-warn">Cumpleaños</span></div>
+      </section>
+
+      <section class="mail-sec">
+        <h2>Casos que esperan algo <span class="count">2</span></h2>
+        <div class="row"><div class="row-main"><span class="row-t">Ana Beltrán · Compra</span><span class="row-s">Faltan 3 documentos desde hace 5 días</span></div><span class="pill p-bad">Falta documentos</span></div>
+        <div class="row"><div class="row-main"><span class="row-t">Michael O'Brien · Renovación</span><span class="row-s">Esperando la oferta del prestamista</span></div><span class="pill p-warn">Espera al banco</span></div>
+      </section>
+
+      <div style="text-align:center;padding:6px 0 4px">
+        <a class="btn btn-primary" style="min-height:50px;font-size:15px;padding:0 32px" href="#inicio">Abrir Renova</a>
+      </div>
+    </div>
+    <div class="mail-foot">Recibes este correo todos los lunes. Renova, hecho a la medida para Hugo y Jessica.</div>
+  </article></div>
+</div>
+</section>
